@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    JokeChoke Stock Restore — sysconfig overlay
+    Overlaid via Magisk magic mount onto /system/etc/sysconfig/
+    A neutral config that replaces any restrictive sysconfig file a lockdown
+    module placed here. PackageManager reads all files in this directory;
+    having a known-good neutral file ensures no blanket-deny rules apply.
+-->
+<config>
+</config>
