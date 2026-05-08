@@ -1,0 +1,7 @@
+id=jokechoke-restore
+name=JokeChoke Stock Restore
+version=v1.0
+versionCode=1
+author=jp6600
+description=Reverses extreme lockdown modifications. Restores stock Android 12-14 SELinux state, re-enables audio, and resets all app permissions to install-time defaults.
+minMagisk=24000

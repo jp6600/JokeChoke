@@ -1,0 +1,18 @@
+# JokeChoke Stock Restore — init.rc overlay
+# Overlaid via Magisk magic mount onto /system/etc/init/
+# Fires during Android init sequence, before most userspace processes start.
+
+on early-init
+    # Force SELinux back to stock enforcing (undoes any lockdown that set it to
+    # a non-standard state or permissive at init time)
+    write /sys/fs/selinux/enforce 1
+
+on init
+    # Restore audio properties that lockdown modules suppress
+    setprop ro.audio.silent 0
+
+on property:sys.boot_completed=1
+    # Final audio re-enable pass after framework is up
+    setprop audio.silent 0
+    setprop persist.audio.disable 0
+    setprop ro.audio.silent 0

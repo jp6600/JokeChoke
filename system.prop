@@ -1,0 +1,13 @@
+# JokeChoke Stock Restore — system properties
+# Applied by Magisk via resetprop at boot. Overrides lockdown module properties.
+
+# Re-enable audio output and microphone.
+ro.audio.silent=0
+audio.silent=0
+
+# Standard secure device (not debuggable, root hidden).
+ro.secure=1
+ro.debuggable=0
+
+# Restore USB to standard MTP instead of 'none' (lockdown modules disable USB).
+persist.sys.usb.config=mtp

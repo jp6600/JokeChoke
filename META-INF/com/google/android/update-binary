@@ -1,0 +1,20 @@
+#!/sbin/sh
+
+##############################################################
+# JokeChoke Stock Restore — Magisk Module Installer
+# Standard Magisk module install boilerplate
+##############################################################
+
+SKIPUNZIP=1
+
+# Extract the module files
+unzip -o "$ZIPFILE" -x 'META-INF/*' -d "$MODPATH" >&2
+
+# Set permissions
+set_perm_recursive "$MODPATH" root root 0755 0644
+set_perm "$MODPATH/post-fs-data.sh" root root 0755
+set_perm "$MODPATH/service.sh"      root root 0755
+set_perm "$MODPATH/system/bin/jokechoke-enforce" root root 0755 2>/dev/null || true
+
+ui_print "- JokeChoke Stock Restore installed"
+ui_print "- Reboot to apply. Lockdown modules will be disabled automatically."
